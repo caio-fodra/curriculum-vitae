@@ -1,0 +1,45 @@
+name: Build CV PDFs
+
+# Compila cv_en.tex e cv_pt.tex e commita os PDFs atualizados.
+# Destino no repositório curriculum-vitae:
+#   .github/workflows/latex.yml
+# A criação via API foi bloqueada (403, sem escopo `workflow`) em
+# 2026-12-09; este ficheiro está pronto para colar na interface web
+# do GitHub ou para uma tarefa de navegador já autenticada.
+# Não foi executado nem testado aqui: não há toolchain LaTeX nesta VM.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.tex'
+      - '.github/workflows/latex.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build cv_en.pdf
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv_en.tex
+          compiler: pdflatex
+          args: -interaction=nonstopmode -halt-on-error
+
+      - name: Build cv_pt.pdf
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv_pt.tex
+          compiler: pdflatex
+          args: -interaction=nonstopmode -halt-on-error
+
+      - name: Commit updated PDFs
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore: rebuild CV PDFs [skip ci]'
+          file_pattern: '*.pdf'
