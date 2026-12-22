@@ -1,12 +1,6 @@
 name: Build CV PDFs
 
 # Compila cv_en.tex e cv_pt.tex e commita os PDFs atualizados.
-# Destino no repositório curriculum-vitae:
-#   .github/workflows/latex.yml
-# A criação via API foi bloqueada (403, sem escopo `workflow`) em
-# 2026-12-09; este ficheiro está pronto para colar na interface web
-# do GitHub ou para uma tarefa de navegador já autenticada.
-# Não foi executado nem testado aqui: não há toolchain LaTeX nesta VM.
 
 on:
   push:
